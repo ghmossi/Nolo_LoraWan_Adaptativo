@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS 
+        "main.c"
+        "sx126x.c"
+        "lorawan.c"
+    INCLUDE_DIRS 
+        "."
+    REQUIRES 
+        esp_driver_spi
+        esp_driver_gpio
+        nvs_flash 
+        mbedtls
+)

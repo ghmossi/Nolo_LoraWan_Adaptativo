@@ -1,0 +1,98 @@
+DIAGRAMA DE CONEXIÓN - ESP32-S3 + SX1262
+========================================
+
+                    ESP32-S3                                SX1262
+                 ┌──────────────┐                        ┌──────────┐
+                 │              │                        │          │
+                 │      GPIO 41 ├────────────────────────┤ NSS      │
+                 │              │                        │          │
+                 │      GPIO 42 ├────────────────────────┤ RESET    │
+                 │              │                        │          │
+                 │      GPIO 39 ├────────────────────────┤ DIO1     │
+                 │              │                        │          │
+                 │      GPIO 40 ├────────────────────────┤ BUSY     │
+                 │              │                        │          │
+        ┌────────┤ GPIO 7 (SCK) ├────────────────────────┤ SCK      │
+        │        │              │                        │          │
+  SPI   │        │ GPIO 8 (MISO)├────────────────────────┤ MISO     │
+        │        │              │                        │          │
+        └────────┤ GPIO 9 (MOSI)├────────────────────────┤ MOSI     │
+                 │              │                        │          │
+                 │         3.3V ├────────────────────────┤ VCC      │
+                 │              │                        │          │
+                 │          GND ├────────────────────────┤ GND      │
+                 │              │                        │          │
+                 └──────────────┘                        └──────────┘
+                       │
+                       │ USB-C
+                       │
+                       ▼
+                   Computadora
+
+
+DESCRIPCIÓN DE PINES:
+═══════════════════════════════════════════════════════════════
+
+Pin         Función                      Descripción
+──────────  ───────────────────────────  ───────────────────────
+GPIO 41     NSS (Chip Select)            Selección de chip SPI
+GPIO 42     RESET                        Reset del módulo SX1262
+GPIO 39     DIO1                         Interrupción (TX/RX done)
+GPIO 40     BUSY                         Indicador de ocupado
+GPIO 7      SCK (SPI Clock)              Reloj SPI
+GPIO 8      MISO (SPI Input)             Datos SPI (SX1262→ESP32)
+GPIO 9      MOSI (SPI Output)            Datos SPI (ESP32→SX1262)
+3.3V        Alimentación                 Voltaje de alimentación
+GND         Tierra                       Tierra común
+
+
+NOTAS IMPORTANTES:
+══════════════════
+
+⚠️  VOLTAJE: El SX1262 funciona a 3.3V. NO conectar a 5V.
+
+⚠️  ANTENA: Conectar una antena de 868MHz al pin ANT del SX1262
+    ANTES de transmitir. Transmitir sin antena puede dañar el módulo.
+
+⚠️  LONGITUD DE CABLES: Mantener las conexiones SPI lo más cortas
+    posible (< 10 cm idealmente). Cables largos pueden causar problemas.
+
+⚠️  CAPACITORES: Agregar un capacitor de 100nF cerca del pin VCC del
+    SX1262 para estabilizar la alimentación.
+
+⚠️  TIERRA COMÚN: Asegurar una buena conexión de tierra entre el
+    ESP32-S3 y el SX1262.
+
+
+CHECKLIST DE CONEXIÓN:
+═══════════════════════
+
+☐ Todas las conexiones están firmes y bien soldadas
+☐ No hay cortocircuitos entre pines
+☐ Antena de 868MHz conectada
+☐ Alimentación de 3.3V verificada con multímetro
+☐ Continuidad de tierra (GND) verificada
+☐ Pines SPI conectados correctamente (MISO ↔ MISO, MOSI ↔ MOSI)
+☐ Capacitor de 100nF cerca del VCC del SX1262
+☐ El ESP32-S3 tiene suficiente corriente (min. 500mA)
+
+
+MÓDULOS COMPATIBLES:
+════════════════════
+
+✅ EBYTE E22-900M30S (SX1262)
+✅ EBYTE E22-900M22S (SX1262)
+✅ Waveshare SX1262 LoRa HAT
+✅ Heltec WiFi LoRa 32 V3 (si usa SX1262)
+✅ Módulos genéricos SX1262 breakout
+
+
+VERIFICACIÓN RÁPIDA:
+════════════════════
+
+1. Conectar solo alimentación (3.3V y GND)
+2. Medir voltaje en pin VCC del SX1262: debe ser ~3.3V
+3. Si está correcto, conectar el resto de pines
+4. Flashear el código
+5. Verificar en el monitor serial: "SX126x inicializado correctamente"
+

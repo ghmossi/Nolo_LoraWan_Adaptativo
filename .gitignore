@@ -1,0 +1,45 @@
+# ESP-IDF build artifacts
+build/
+sdkconfig
+sdkconfig.old
+*.pyc
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# Dependency directories
+dependencies/
+managed_components/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Unit test / coverage reports
+htmlcov/
+.coverage
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Binaries
+*.bin
+*.elf
+*.map
